@@ -1,3 +1,4 @@
-- [ ] Configure protected MCP and protocol reference tool.
-- [ ] Add account entry and OAuth consent without changing local conversations.
-- [ ] Add browser-local read tools and verify integration.
+- [x] Configure protected MCP and protocol reference tool; manifest extraction and anonymous 401 verified.
+- [x] Add account entry and OAuth consent without changing local conversations; signed-out return path and invalid request verified.
+- [x] Add browser-local read tools; registrations and current transcript read verified with a browser test shim.
+- [ ] Verify signed-in OAuth approve/deny end-to-end — blocked: no user account available and temporary test account declined.

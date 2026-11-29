@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Keep remote MCP in `src/lib/mcp/` with issuer OAuth and OAuth-client claims; SDK-generated transport routes must remain generated to preserve token validation.
+- Keep conversations in their existing browser storage; remote MCP exposes only static protocol information because it cannot access a user's tab.
+- Register browser-local read tools in the screen that owns the displayed data and wrap executions with the shared telemetry helper to preserve lifecycle and privacy.
+- Sanitize OAuth return paths at login and preserve authorization requests across every sign-in/sign-up method so consent resumes safely.

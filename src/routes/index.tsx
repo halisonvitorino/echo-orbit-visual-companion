@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import type { OrbInput } from "@/components/orb";
+import { useWebMCP } from "use-webmcp-tool";
+import { runWebMCPTool } from "@/lib/webmcp-telemetry";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -58,7 +60,7 @@ function Index() {
     let list: Conv[] = [];
     try { list = JSON.parse(localStorage.getItem(KEY) ?? "[]"); } catch { /* ignore */ }
     if (!list.length) list = [newConv()];
-    setConvs(list); setActiveId(list[0]!.id);
+    setConvs(list); setActiveId(list[0]?.id ?? "");
     setNow(Date.now()); const i = setInterval(() => setNow(Date.now()), 1000);
     return () => clearInterval(i);
   }, []);
@@ -153,11 +155,41 @@ function Index() {
   const removeConv = (id: string) => setConvs((cs) => {
     const rest = cs.filter((c) => c.id !== id);
     const list = rest.length ? rest : [newConv()];
-    if (id === activeId) setActiveId(list[0]!.id);
+    if (id === activeId) setActiveId(list[0]?.id ?? "");
     return list;
   });
 
   const status = sim ? "SIMULAÇÃO" : conn === "on" ? "CONECTADO" : "RECONECTANDO…";
+
+  useWebMCP({
+    name: "read_jarvis_status",
+    description: "Ler o modo de conexão e o estado da esfera mostrados no painel JARVIS.",
+    inputSchema: { type: "object", properties: {}, additionalProperties: false },
+    annotations: { readOnlyHint: true },
+    execute: () => runWebMCPTool("read_jarvis_status", () => `${status}; ${LABEL[state] ?? "Estado não reconhecido"}.`),
+  });
+  useWebMCP({
+    name: "read_visible_conversations",
+    description: "Ler os títulos e IDs do histórico visível, respeitando a busca atual; não muda a conversa selecionada.",
+    inputSchema: { type: "object", properties: {}, additionalProperties: false },
+    annotations: { readOnlyHint: true, untrustedContentHint: true },
+    execute: () => runWebMCPTool("read_visible_conversations", () => {
+      if (!window.matchMedia("(min-width: 768px)").matches) throw new Error("O histórico não está visível nesta tela.");
+      if (now === null) return "Carregando histórico.";
+      return shown.length ? shown.map((c) => `${c.id}: ${c.title} (${c.msgs.length} mensagens)`).join("\n") : "Nenhuma conversa visível.";
+    }),
+  });
+  useWebMCP({
+    name: "read_visible_transcript",
+    description: "Ler as mensagens da conversa selecionada no painel de transcrição visível.",
+    inputSchema: { type: "object", properties: {}, additionalProperties: false },
+    annotations: { readOnlyHint: true, untrustedContentHint: true },
+    execute: () => runWebMCPTool("read_visible_transcript", () => {
+      if (!window.matchMedia("(min-width: 1024px)").matches) throw new Error("A transcrição não está visível nesta tela.");
+      if (now === null) return "Carregando conversa.";
+      return active?.msgs.length ? active.msgs.map((m) => `${m.role === "user" ? "VOCÊ" : "JARVIS"}: ${m.text}`).join("\n") : "Nenhuma mensagem ainda.";
+    }),
+  });
 
   return (
     <main className="hud-grid flex h-screen w-full overflow-hidden bg-background font-mono text-foreground">

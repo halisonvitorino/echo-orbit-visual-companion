@@ -168,3 +168,14 @@
 @keyframes hud-spin { to { transform: translate(-50%, -50%) rotate(360deg); } }
 .hud-spin { animation: hud-spin 40s linear infinite; border-top-color: var(--primary); }
 .hud-spin-rev { animation: hud-spin 60s linear infinite reverse; }
+
+:root {
+  --google-button-background: oklch(0.187 0.002 286);
+  --google-button-text: oklch(0.916 0.003 286);
+  --google-button-border: oklch(0.65 0.004 286);
+}
+.google-sign-in {
+  background: var(--google-button-background);
+  color: var(--google-button-text);
+  border-color: var(--google-button-border);
+}

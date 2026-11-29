@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "sdk_version": "3.6.0",
+  "path": "/mcp",
+  "auth": {
+    "type": "oauth",
+    "issuer": "https://oiittarcotqntgwdtjqx.supabase.co/auth/v1",
+    "require_oauth_client_claim": true,
+    "accepted_audiences": [
+      "authenticated"
+    ]
+  },
+  "mcp": {
+    "server": {
+      "name": "echo-orbit-visual-companion",
+      "version": "0.1.0",
+      "title": "Echo Orbit Visual Companion"
+    },
+    "tools": [
+      {
+        "name": "get_voice_protocol",
+        "title": "Protocolo de voz do JARVIS",
+        "description": "Consultar o formato WebSocket aceito pela esfera do JARVIS para integrar um aplicativo Python.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false
+        },
+        "outputSchema": null
+      }
+    ]
+  }
+}

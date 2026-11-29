@@ -1,0 +1,3 @@
+- [ ] Configure protected MCP and protocol reference tool.
+- [ ] Add account entry and OAuth consent without changing local conversations.
+- [ ] Add browser-local read tools and verify integration.
